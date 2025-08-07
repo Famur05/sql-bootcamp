@@ -1,0 +1,13 @@
+CREATE OR REPLACE FUNCTION fnc_fibonacci(pstop BIGINT DEFAULT 10)
+RETURNS TABLE(x1 BIGINT) AS
+$$
+WITH RECURSIVE fib(x1, x2) AS (
+	SELECT 0, 1
+	UNION ALL
+	SELECT fib.x2 AS x1, (fib.x1 + fib.x2) AS x2 FROM fib
+	WHERE x1 < pstop
+)
+SELECT x1 FROM fib
+WHERE x1 < pstop
+$$
+LANGUAGE SQL;

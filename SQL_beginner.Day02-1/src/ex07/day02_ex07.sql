@@ -1,0 +1,5 @@
+SELECT pizzeria.name AS pizzeria_name FROM person
+JOIN person_visits ON person_visits.person_id = person.id
+JOIN pizzeria ON pizzeria.id = person_visits.pizzeria_id
+JOIN menu ON menu.pizzeria_id = pizzeria.id
+WHERE person.name = 'Dmitriy' AND visit_date = '2022-01-08' AND price < 800
